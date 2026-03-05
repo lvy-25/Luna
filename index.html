@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ガチャゲーム</title>
+
+<style>
+
+body{
+    font-family:sans-serif;
+    text-align:center;
+    background:#0b0f2b;
+    color:white;
+    overflow:hidden;
+}
+
+h1{
+    margin-top:30px;
+}
+
+button{
+    padding:12px 30px;
+    font-size:18px;
+    margin:10px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.single{
+    background:#4da6ff;
+}
+
+.ten{
+    background:#ffcc00;
+}
+
+#result{
+    margin-top:40px;
+    font-size:24px;
+}
+
+.card{
+    display:inline-block;
+    padding:15px;
+    margin:10px;
+    border-radius:10px;
+    width:120px;
+    background:#1e2248;
+}
+
+.star3{border:2px solid gray;}
+.star4{border:2px solid violet;}
+.star5{border:2px solid gold;}
+
+#animation{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+}
+
+.rainbow{
+    background:linear-gradient(45deg,red,orange,yellow,green,blue,purple);
+    opacity:0.3;
+    animation:flash 1s;
+}
+
+.purple{
+    background:purple;
+    opacity:0.2;
+    animation:flash 1s;
+}
+
+@keyframes flash{
+0%{opacity:0;}
+50%{opacity:0.6;}
+100%{opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>✨ ガチャゲーム</h1>
+
+<button class="single" onclick="draw(1)">単発ガチャ</button>
+<button class="ten" onclick="draw(10)">10連ガチャ</button>
+
+<div id="animation"></div>
+
+<div id="result"></div>
+
+<script>
+
+const characters=[
+{name:"スライム",rarity:3},
+{name:"兵士",rarity:3},
+{name:"弓使い",rarity:3},
+
+{name:"騎士",rarity:4},
+{name:"魔導士",rarity:4},
+{name:"忍者",rarity:4},
+
+{name:"伝説の勇者",rarity:5},
+{name:"ドラゴンナイト",rarity:5}
+];
+
+function getRarity(){
+
+let r=Math.random();
+
+if(r<0.75) return 3;
+if(r<0.95) return 4;
+return 5;
+
+}
+
+function draw(count){
+
+let resultDiv=document.getElementById("result");
+resultDiv.innerHTML="";
+
+let highest=3;
+
+for(let i=0;i<count;i++){
+
+let rarity=getRarity();
+if(rarity>highest) highest=rarity;
+
+let pool=characters.filter(c=>c.rarity==rarity);
+let char=pool[Math.floor(Math.random()*pool.length)];
+
+let card=document.createElement("div");
+card.className="card star"+rarity;
+
+card.innerHTML=
+`<div>★${rarity}</div>
+<div>${char.name}</div>`;
+
+resultDiv.appendChild(card);
+
+}
+
+playAnimation(highest);
+
+}
+
+function playAnimation(rarity){
+
+let anim=document.getElementById("animation");
+
+if(rarity==5){
+anim.className="rainbow";
+}else if(rarity==4){
+anim.className="purple";
+}else{
+anim.className="";
+}
+
+setTimeout(()=>anim.className="",1000);
+
+}
+
+</script>
+
+</body>
+</html>
